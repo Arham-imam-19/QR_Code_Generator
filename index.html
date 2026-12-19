@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetQr</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <header>
+            <h2>Qr Studio</h2>
+    </header>
+
+    <!--
+    Main represents the primary content of a webpage
+    It tell the browser where the main content is 
+    Improves accessibility
+    Generally use one main only per web page
+    -->
+    <main class="container">
+        
+
+        <!--
+        A section groups related elements that belong together.
+        A section generally has a heading describing its content.
+        -->
+        <section class="generator">
+    
+            <h1>Qr generator</h1>
+            <p>Generate Qr codes for your links and text.</p>
+            
+            <!-- 
+            Form is used when we want to collect information from users.
+            It groups input elements
+            Support form submissions.
+            Provide buil-in validation through attributes like 'required'.
+            Works with javadscript using the <submit> event.
+             -->
+            <form id="qrForm">
+                
+                <!-- A label tells users what information they should enter. -->
+                <label for="qrText">Enter your content</label>
+                
+                <!-- Label and input both have qrText written, so this connects the label with the input
+                when we click label, the browser focuses the corresponding input field  -->
+                <input type="text" id="qrText" placeholder="Enter URL or Text..." required>
+    
+                <button type="submit" id="generateBtn">
+                    Generate Qr code
+                </button>
+    
+            </form>
+    
+            <div class="qr-result" id="qrResult">
+                <p>Your QR code will appear here</p>
+            </div>
+    
+            <button id="downloadBtn" disabled>
+                Download QR code
+            </button>
+    
+        </section>
+
+    </main>
+    
+    <footer>
+        <p>@2026 QR Studio</p>
+    </footer>
+
+    <script src="index.js"></script>
+
+    
+</body>
+</html>

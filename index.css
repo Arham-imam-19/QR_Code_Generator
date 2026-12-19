@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial,sans-serif;
+    background-color:#f3f4f6;
+    color: #222;
+}
+
+header{
+    background-color: #111827;
+    color: white;
+    padding: 20px,40px;
+    text-align: center;
+}
+
+.container{
+    min-height: 85vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20 px;
+}
+
+.generator{
+    background-color: rgb(184, 124, 46);
+
+    width: 70%;
+    max-width: 100%;
+
+    padding:30px;
+    border-radius:12px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.generator h1{
+    text-align:center;
+}
+
+.generator p{
+    text-align: center;
+    color: #666;
+}
+
+
+/* FORM */
+
+#qrForm{
+    display:flex;
+    flex-direction: column;
+    gap:12px;
+}
+
+input{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:2px solid #2563eb;
+}
+
+
+/*BUTTONS*/
+
+button{
+    padding:12px;
+    border:none;
+    border-radius: 6px;
+
+    background-color: #2563eb;
+    color:white;
+
+    font-size:16px;
+    cursor:pointer;
+
+    transition: background-color 0.3s;
+}
+
+button:hover{
+    background-color: #1d4ed8;
+}
+
+button:disabled{
+    opacity: 0.5;
+    cursor:not-allowed;
+}
+
+
+/*QR-result*/
+
+.qr-result{
+    min-height: 150px;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+}
+
+/*Footer */
+
+footer{
+    text-align:center;
+    padding: 15px;
+    color: #666;
+}
+
+/*Responsive design*/
+
+@media (max-width:600px){
+    header{
+        padding:15px 20px;
+    }
+
+    .generator{
+        padding:20px;
+    }
+}

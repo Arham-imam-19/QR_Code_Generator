@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>QR Studio</h2>
+    </header>
+
+    <main class="container">
+
+        <section class="generator">
+
+            <h1>QR Code Generator</h1>
+            <p>Generate QR codes for your links and text.</p>
+
+            <form id="qrForm">
+
+                <label for="qrText">Enter your content</label>
+
+                <input
+                    type="text"
+                    id="qrText"
+                    placeholder="Enter URL or text..."
+                    required
+                >
+
+                <button type="submit" id="generateBtn">
+                    Generate QR Code
+                </button>
+
+            </form>
+
+            <div class="qr-result" id="qrResult">
+                <p>Your QR code will appear here</p>
+            </div>
+
+            <button id="downloadBtn" disabled>
+                Download QR Code
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 QR Studio</p>
+    </footer>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+/* Basic reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background-color: #111827;
+    color: white;
+    padding: 20px 40px;
+}
+
+/* Main section */
+
+.container {
+    min-height: 85vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Generator card */
+
+.generator {
+    background-color: white;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 30px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.generator h1 {
+    text-align: center;
+}
+
+.generator p {
+    text-align: center;
+    color: #666;
+}
+
+/* Form */
+
+#qrForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #2563eb;
+}
+
+/* Buttons */
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* QR result */
+
+.qr-result {
+    min-height: 150px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .generator {
+        padding: 20px;
+    }
+
+}
