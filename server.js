@@ -7,6 +7,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+//To homepage
+app.get("/",(req,res)=>{
+    res.send("Qr code is running...");
+});
+
 //API to generate QR code
 app.post("/generate",(req,res)=>{
 
