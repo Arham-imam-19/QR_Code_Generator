@@ -82,7 +82,7 @@ addEventListner-Whenever a particular event happens on this element, execute thi
 */
 
 
-form.addEventListener("submit",function(event){
+form.addEventListener("submit",async function(event){
   //"submit"- Event we want to detect,function(event)-Function that executes when the event occurs.
   //here- event- is parameter name chosem by us.
   
@@ -104,5 +104,46 @@ form.addEventListener("submit",function(event){
   //There is diff in thextContent and innerHTML
   //InnerHtml read the text as Markup, like "<h1>H</h1> as H and not whole i.e under """
 
-  console.log(userText);
-})
+  try{
+    const response = await fetch(
+      "http://localhost:3000/generate",
+      {
+        method:"POST",
+
+        headers: {
+          "Content-Type":"application/json"
+        },
+
+        body: JSON.stringifly({
+          text: userText
+        })
+      }
+    );
+
+    if(!response.ok){
+      throw new Error("Qr code generation failed");
+    }
+
+    const imageBlod= await response.blob();
+
+    const imageURL= URL.createObjectURL(imageBlob);
+
+    result.innerHTML="";
+
+    const img = document.createElement("img");
+
+    img.src=imageURL;
+    img.alt="Generated QR Code";
+    img.width=200;
+
+    result.appendChild(img);
+
+    downloadBtn.disabled=false;
+
+  }
+
+  catch(error){
+    console.error(error);
+    alert("Something went wrong");
+  }
+});
