@@ -81,6 +81,7 @@ const downloadBtn=document.getElementById("downloadBtn");
 addEventListner-Whenever a particular event happens on this element, execute this function
 */
 
+let qrObjectUrl = null;
 
 form.addEventListener("submit",async function(event){
   //"submit"- Event we want to detect,function(event)-Function that executes when the event occurs.
@@ -99,7 +100,7 @@ form.addEventListener("submit",async function(event){
     return;
   }
 
-  result.textContent="You entered: "+userText;
+  //result.textContent="You entered: "+userText;
   //result.textContent allows us to change the text inside that HTML element stored in variable result.
   //There is diff in thextContent and innerHTML
   //InnerHtml read the text as Markup, like "<h1>H</h1> as H and not whole i.e under """
@@ -114,26 +115,36 @@ form.addEventListener("submit",async function(event){
           "Content-Type":"application/json"
         },
 
-        body: JSON.stringifly({
+        body: JSON.stringify({
           text: userText
         })
       }
     );
 
     if(!response.ok){
-      throw new Error("Qr code generation failed");
+      const errorMessage = await response.text();
+
+      throw new Error(
+        `Server Error #${response.status}: ${errorMessage}`
+    );
     }
 
-    const imageBlod= await response.blob();
+    //Convert response into an image bolb
+    const imageBlob= await response.blob();
 
-    const imageURL= URL.createObjectURL(imageBlob);
+    // if(qrObjectUrl){
+    //   URL.revokeObjectURL(qrObjectUrl);
+    // }
 
-    result.innerHTML="";
+    qrObjectUrl= URL.createObjectURL(imageBlob);
 
-    const img = document.createElement("img");
+    //Display QR code
+    result.replaceChildren();
 
-    img.src=imageURL;
-    img.alt="Generated QR Code";
+    const img=document.createElement("img");
+
+    img.src=qrObjectUrl;
+    img.alt="Generated QR code";
     img.width=200;
 
     result.appendChild(img);
@@ -143,7 +154,19 @@ form.addEventListener("submit",async function(event){
   }
 
   catch(error){
-    console.error(error);
-    alert("Something went wrong");
+    console.error("Qr error is there:",error);
+    alert(error.message);
   }
+});
+
+//Download QR code
+downloadBtn.addEventListener("click",function(){
+  if(!qrObjectUrl) return;
+
+  const link=document.createElement("a");
+
+  link.href=qrObjectUrl;
+  link.download="generated_qr.png";
+
+  link.click();
 });

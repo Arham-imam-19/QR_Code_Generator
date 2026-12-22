@@ -43,7 +43,12 @@
                 
                 <!-- Label and input both have qrText written, so this connects the label with the input
                 when we click label, the browser focuses the corresponding input field  -->
-                <input type="text" id="qrText" placeholder="Enter URL or Text..." required>
+                <input 
+                    type="text" 
+                    id="qrText" 
+                    placeholder="Enter URL or Text..." 
+                    required
+                >
     
                 <button type="submit" id="generateBtn">
                     Generate Qr code
@@ -55,7 +60,7 @@
                 <p>Your QR code will appear here</p>
             </div>
     
-            <button id="downloadBtn" disabled>
+            <button type="button" id="downloadBtn" disabled>
                 Download QR code
             </button>
     

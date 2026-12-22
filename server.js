@@ -15,6 +15,8 @@ app.get("/",(req,res)=>{
 //API to generate QR code
 app.post("/generate",(req,res)=>{
 
+    console.log("Request received:",req.body);
+
     //Receive URL from frontend
     const url =req.body.text;
 
@@ -30,7 +32,7 @@ app.post("/generate",(req,res)=>{
     //Send image to frontend
     res.setHeader("Content-Type","image/png");
 
-    qr.image.pipe(res);
+    qrImage.pipe(res);
 });
 
 //Start server
